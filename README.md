@@ -81,3 +81,51 @@ Git will be really helpful for all your future projects, so it will be great to 
 - Pro Git book (free): https://git-scm.com/book
 - Learn Git Branching (interactive): https://learngitbranching.js.org
 - GitHub Skills (hands-on courses): https://skills.github.com
+
+
+## Week 2: Probability continued and intro to RL
+
+**Goal:** Finish the probability you need (distributions, Markov chains, random walks), then meet RL through the k-armed bandit and the MDP, ending with your own epsilon-greedy agent.
+
+### Topics
+- Common distributions (Normal, Binomial, Poisson, Exponential) and simulating them
+- Markov chains: transition matrices, n-step probabilities, stationary distribution
+- Random walks and gambler's ruin (why inventory drifts)
+- The explore/exploit trade-off, k-armed bandits, incremental updates
+- Markov Decision Processes: states, actions, rewards, discount, Bellman equations, policy evaluation, value iteration
+- Epsilon-greedy, optimistic initial values, non-stationary bandits, decaying epsilon
+
+### Deliverables
+- A notebook with simple bandit and MDP exercises (the mini inventory MDP solved with value iteration)
+- An epsilon-greedy agent built from scratch in NumPy and tested on the 10-armed testbed
+
+Tasks are in [`Week2/`](Week2/): `00_distributions_markov_walks`, `01_two_coins`, `02_bandits_and_mdp`, `03_epsilon_greedy`.
+
+### Resources
+- Harvard Stat 110: the Markov chain lectures, on [YouTube](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo)
+- Sutton & Barto, *Reinforcement Learning: An Introduction* (free online): Chapter 2 (bandits) and Chapter 3 (MDPs), at http://incompleteideas.net/book/the-book-2nd.html
+
+
+## Week 3: Q-learning on an inventory problem
+
+**Goal:** Wrap the inventory problem as a Gymnasium environment, teach an agent to manage stock with tabular Q-learning, and judge it against baselines and the true optimum.
+
+### Topics
+- The Gymnasium API: `reset`, `step`, observation and action spaces, `terminated` vs `truncated`
+- Formulating inventory management as an MDP (stock, order quantity, random demand, holding and stockout costs)
+- Temporal-difference learning and the Q-learning update
+- Epsilon decay, learning rate and discount: what each one does to training
+- Evaluating policies fairly: fixed seeds, many episodes, no exploration at test time
+- Baselines: random policy and an order-up-to (s, S) rule
+
+### Deliverables
+- A custom `InventoryEnv` (Gymnasium) that passes `check_env`
+- A Q-learning agent written from scratch with learning curves
+- An evaluation table comparing random, (s, S), Q-learning and the optimal (value iteration) policy, plus a plot of the learned order policy
+- A short write-up on what the agent learned and how hyperparameters changed it
+
+### Resources
+- Gymnasium: [Basic usage](https://gymnasium.farama.org/introduction/basic_usage/) and [Create a custom environment](https://gymnasium.farama.org/introduction/create_custom_env/)
+- Worked example of an inventory environment (news vendor): [Imperial ReCoDE notebook](https://imperialcollegelondon.github.io/ReCoDE-Solving-Combinatorial-Problems-using-Reinforcement-Learning/4-Creating-Envs-News-Vendor)
+- Q-learning theory: [Hugging Face Deep RL course, Unit 2](https://huggingface.co/learn/deep-rl-course/unit2/q-learning) and its [hands-on notebook](https://huggingface.co/learn/deep-rl-course/en/unit2/hands-on)
+- Sutton & Barto, Chapter 6 [emporal-difference learning](Resources/RL/Sutton%20&%20Barto%20-%20Reinforcement%20Learning.pdf)
